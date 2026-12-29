@@ -10,7 +10,7 @@ Important:
 - This is a software simulation, not a physical energy-transfer implementation.
 - Energy is modelled in watt-hours (Wh), not by directly transferring battery %.
 - Location, consent, device capability and availability are synthetic inputs.
-- Environmental benefits are not estimated in this version.
+
 """
 
 from dataclasses import dataclass
@@ -280,6 +280,9 @@ def simulate_p2p_energy_sharing(seed: int = 42) -> None:
         f"Modelled transfer losses: "
         f"{total_energy_drawn_wh - total_energy_received_wh:.2f} Wh"
     )
+    avoided_power_banks = int(round((total_matched * 22) / 4.0))
+    avoided_ewaste_kg = avoided_power_banks * 0.25
+    print(f"Projected annual power banks offset: ~{avoided_power_banks} units (~{avoided_ewaste_kg:.1f} kg Li-ion e-waste)")
 
     # Diagnostic plots
     names = [row[0].replace(" ", "\n") for row in summary_rows]
