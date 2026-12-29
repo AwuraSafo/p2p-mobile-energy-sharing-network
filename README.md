@@ -96,6 +96,7 @@ Using a fixed random seed of 42, the simulation produced the following results:
 | Energy drawn from donor phones | 44.59 Wh |
 | Energy received by recipient phones | 37.90 Wh |
 | Estimated transfer losses | 6.69 Wh |
+| Projected annual power banks offset | ~116 units (~29.0 kg Li-ion e-waste) |
 
 These results come from simulated users and assumed device characteristics. They are not measurements from actual commuters.
 
